@@ -1,0 +1,335 @@
+:root {
+  --bg: url("./assets/img/background.jpeg");
+  --card-radius: 10px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  --grid-gap: clamp(14px, 3vw, 34px);
+  --blue: #004aad;
+  --brown: #815e40;
+}
+
+@font-face {
+  font-family: "League Spartan";
+  src: url("./assets/fonts/League_Spartan/LeagueSpartan-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Brittany Signature";
+  src: url("./assets/fonts/BrittanySignature.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #eaf4ff;
+}
+
+.sound {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.sound:focus-visible {
+  outline: 3px solid #2b6cff;
+  outline-offset: 3px;
+}
+
+.has-modal .board {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.app {
+  min-height: 100%;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 3vw, 48px);
+}
+
+.board {
+  width: min(720px, 94vw);
+  transition: opacity 220ms ease;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  justify-content: center;
+}
+
+.card {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  perspective: 900px;
+}
+
+.card:focus-visible {
+  outline: 3px solid #2b6cff;
+  outline-offset: 4px;
+}
+
+.card[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-radius);
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card.is-flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: #f4b04b;
+  display: grid;
+  place-items: center;
+}
+
+.card__face--back {
+  transform: rotateY(180deg);
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.card.shake .card__inner {
+  animation: shake 260ms ease-in-out;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__inner {
+    transition: none;
+  }
+  .card.shake .card__inner {
+    animation: none;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 320ms ease;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.modal.is-open .modal__backdrop {
+  opacity: 1;
+}
+
+.modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 94vw);
+  padding: 14px;
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: transform 420ms cubic-bezier(0.2, 0.9, 0.2, 1), opacity 320ms ease;
+}
+
+.modal.is-open .modal__panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.modal__close:focus-visible {
+  outline: 3px solid #2b6cff;
+  outline-offset: 3px;
+}
+
+.win {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2.2vw, 22px);
+}
+
+.win__img {
+  width: min(860px, 92vw);
+  max-height: min(52vh, 520px);
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  transform: translateY(14px) scale(0.99);
+  opacity: 0;
+}
+
+.win__text {
+  text-align: center;
+  margin-top: clamp(-54px, -6vw, -24px);
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.win__title {
+  font-family: "League Spartan", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: 0.6px;
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 0.92;
+  text-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+.win__name {
+  margin-top: clamp(-8px, -1vw, -2px);
+  font-family: "Brittany Signature", cursive;
+  font-weight: 400;
+  color: var(--brown);
+  font-size: clamp(48px, 9vw, 110px);
+  line-height: 0.9;
+  transform: rotate(-2deg);
+}
+
+.modal.is-open .win__img {
+  animation: winInImg 650ms cubic-bezier(0.2, 0.9, 0.2, 1) 90ms both;
+}
+
+.modal.is-open .win__text {
+  animation: winInText 520ms cubic-bezier(0.2, 0.9, 0.2, 1) 360ms both;
+}
+
+@keyframes winInImg {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes winInText {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal__backdrop,
+  .modal__panel {
+    transition: none;
+  }
+  .modal.is-open .win__img,
+  .modal.is-open .win__text {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3 en línea (revelación)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="board" aria-label="Tablero 3 por 3">
+        <div class="grid" id="grid" role="grid" aria-label="Cartas">
+          <button class="card" type="button" data-idx="0" aria-label="Carta 1">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/1.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/10.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="1" aria-label="Carta 2">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/2.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/11.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="2" aria-label="Carta 3">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/3.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/12.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="3" aria-label="Carta 4">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/4.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/13.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="4" aria-label="Carta 5">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/5.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/14.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="5" aria-label="Carta 6">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/6.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/15.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="6" aria-label="Carta 7">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/7.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/16.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="7" aria-label="Carta 8">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/8.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/17.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+          <button class="card" type="button" data-idx="8" aria-label="Carta 9">
+            <div class="card__inner">
+              <div class="card__face card__face--front">
+                <img class="card__img" src="./assets/img/9.png" alt="" loading="eager" />
+              </div>
+              <div class="card__face card__face--back">
+                <img class="card__img" src="./assets/img/18.png" alt="" loading="eager" />
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <button class="sound" id="soundBtn" type="button" hidden>Activar sonido</button>
+    <audio id="bgAudio" preload="auto" loop data-src="./assets/audios/Super Mario Bros. Theme Song.mp3"></audio>
+    <audio
+      id="winAudio"
+      preload="auto"
+      loop
+      data-src="./assets/audios/PULCINO PIO - El Pollito Pio (Official video).mp3"
+    ></audio>
+
+    <div class="modal" id="winModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__panel" role="document" aria-label="Bienvenida">
+        <button class="modal__close" type="button" id="closeModal" aria-label="Cerrar">×</button>
+
+        <div class="win">
+          <img class="win__img" src="./assets/img/family.jpeg" alt="Familia" />
+          <div class="win__text" aria-label="Mensaje de bienvenida">
+            <div class="win__title">¡Bienvenido!</div>
+            <div class="win__name">Lucas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
